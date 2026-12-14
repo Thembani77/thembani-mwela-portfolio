@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10272a">
+  <meta name="description" content="Thembani Mwela — IT Support, Networking and Cybersecurity professional in Johannesburg, South Africa.">
+  <meta property="og:title" content="Thembani Mwela | IT, Infrastructure & Security">
+  <meta property="og:description" content="Practical campus IT operations, Microsoft administration, network support and hands-on cybersecurity. Johannesburg, South Africa.">
+  <title>Thembani Mwela — IT, Infrastructure & Security</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #10272a;
+      --ink-2: #173538;
+      --paper: #f3f0e8;
+      --paper-2: #e8e4da;
+      --white: #fffdf7;
+      --muted: #657475;
+      --line: rgba(16,39,42,.17);
+      --lime: #d7f36b;
+      --orange: #f06e4f;
+      --blue: #92c5c1;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --max: 1220px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid var(--orange); outline-offset:4px; }
+    .wrap { width:min(var(--max),calc(100% - 56px)); margin-inline:auto; }
+    .topbar { background:var(--ink); color:var(--paper); position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(255,255,255,.12); }
+    .nav { min-height:76px; display:flex; justify-content:space-between; align-items:center; gap:28px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:850; font-size:13px; letter-spacing:.02em; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(215,243,107,.55); color:var(--lime); font:700 12px var(--mono); transform:rotate(-5deg); }
+    .brand small { display:block; color:#a7b9b4; font:9px var(--mono); letter-spacing:.13em; margin-top:3px; }
+    .nav-links { display:flex; gap:25px; align-items:center; color:#c5d0cb; font-size:12px; }
+    .nav-links a:hover { color:var(--lime); }
+    .nav-action { color:var(--ink); background:var(--lime); border-radius:3px; padding:10px 15px; font-size:11px; font-weight:850; letter-spacing:.04em; }
+    .hero { background:var(--ink); color:var(--paper); position:relative; overflow:hidden; }
+    .hero:before { content:""; position:absolute; width:520px; height:520px; border:1px solid rgba(215,243,107,.12); border-radius:50%; right:-180px; top:-245px; box-shadow:0 0 0 45px rgba(215,243,107,.025),0 0 0 90px rgba(215,243,107,.02); }
+    .hero-inner { display:grid; grid-template-columns:1.02fr .98fr; gap:64px; align-items:center; padding:82px 0 77px; position:relative; }
+    .kicker { display:flex; align-items:center; gap:10px; color:var(--orange); text-transform:uppercase; letter-spacing:.16em; font:700 10px var(--mono); }
+    .kicker:before { content:""; width:28px; height:1px; background:currentColor; }
+    h1 { font-size:clamp(46px,6.2vw,78px); line-height:.98; letter-spacing:-.075em; margin:22px 0 24px; max-width:720px; font-weight:780; }
+    h1 em { color:var(--lime); font-family:var(--serif); font-weight:400; letter-spacing:-.06em; }
+    .hero-copy { max-width:590px; color:#b8c8c2; font-size:15px; line-height:1.9; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:11px; margin-top:29px; }
+    .btn { display:inline-flex; align-items:center; gap:12px; padding:13px 17px; font-size:11px; font-weight:850; letter-spacing:.035em; border:1px solid transparent; transition:transform .18s ease,background .18s ease; }
+    .btn:hover { transform:translateY(-3px); }
+    .btn-primary { background:var(--lime); color:var(--ink); }
+    .btn-ghost { color:var(--paper); border-color:rgba(255,255,255,.24); }
+    .hero-meta { display:flex; gap:20px; flex-wrap:wrap; margin-top:29px; color:#8fa49e; font:10px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    .hero-meta span:before { content:"/ "; color:var(--orange); }
+    .signal-board { position:relative; min-height:385px; border:1px solid rgba(215,243,107,.32); background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015)); padding:22px; }
+    .board-top { display:flex; justify-content:space-between; gap:10px; color:#9db2ac; font:10px var(--mono); text-transform:uppercase; letter-spacing:.1em; border-bottom:1px solid rgba(255,255,255,.15); padding-bottom:13px; }
+    .signal-art { display:block; width:100%; height:210px; margin:8px 0 4px; }
+    .board-bottom { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .board-chip { border-top:1px solid rgba(255,255,255,.2); padding-top:10px; }
+    .board-chip strong { display:block; color:var(--lime); font:700 18px var(--mono); }
+    .board-chip span { color:#9eb0aa; font:9px var(--mono); text-transform:uppercase; letter-spacing:.09em; }
+    .board-stamp { position:absolute; bottom:18px; right:18px; color:var(--orange); font:9px var(--mono); letter-spacing:.1em; writing-mode:vertical-rl; }
+    .ticker { background:var(--lime); color:var(--ink); overflow:hidden; border-bottom:1px solid var(--ink); }
+    .ticker-inner { min-height:43px; display:flex; align-items:center; justify-content:space-between; gap:18px; white-space:nowrap; font:700 10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .ticker .sep { color:var(--orange); font-size:16px; }
+    .section { padding:82px 0; border-bottom:1px solid var(--line); }
+    .section-head { display:grid; grid-template-columns:.75fr 1.25fr; gap:35px; align-items:end; margin-bottom:36px; }
+    .section-index { color:var(--orange); font:700 10px var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+    h2 { font-size:clamp(33px,4.3vw,52px); line-height:1.03; letter-spacing:-.065em; margin:11px 0 0; }
+    .section-lead { max-width:510px; margin:0; color:var(--muted); font-size:13px; }
+    .overview-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+    .overview-card { min-height:165px; padding:21px; background:var(--white); border:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; }
+    .overview-card:nth-child(2) { background:var(--paper-2); }
+    .overview-card:nth-child(3) { background:var(--ink); color:var(--paper); }
+    .overview-card .small { color:var(--muted); font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .overview-card:nth-child(3) .small { color:#a9bbb5; }
+    .overview-card strong { font-size:24px; letter-spacing:-.045em; line-height:1.2; }
+    .overview-card p { color:var(--muted); font-size:11px; margin:7px 0 0; }
+    .overview-card:nth-child(3) p { color:#b8c8c2; }
+    .two-col { display:grid; grid-template-columns:.72fr 1.28fr; gap:52px; }
+    .pull-quote { background:var(--ink); color:var(--paper); padding:27px; position:relative; min-height:220px; }
+    .pull-quote:after { content:"TM / 01"; position:absolute; bottom:17px; right:18px; color:var(--lime); font:9px var(--mono); letter-spacing:.12em; }
+    .quote-mark { color:var(--orange); font:54px var(--serif); line-height:.8; }
+    .pull-quote p { font:italic 20px/1.45 var(--serif); margin:18px 0 35px; }
+    .about-copy p { margin:0 0 15px; color:#526465; font-size:13px; }
+    .tag-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px; }
+    .tag { padding:6px 9px; border:1px solid var(--line); color:#435657; font:9px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
+    .capability-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:13px; }
+    .capability { background:var(--white); border:1px solid var(--line); padding:23px; min-height:182px; }
+    .capability-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .capability-no { color:var(--orange); font:11px var(--mono); }
+    .capability-glyph { width:27px; height:27px; display:grid; place-items:center; border:1px solid var(--line); font:12px var(--mono); }
+    .capability h3 { margin:0 0 8px; font-size:16px; letter-spacing:-.035em; }
+    .capability p { color:var(--muted); font-size:11px; margin:0; line-height:1.8; }
+    .experience-list { border-top:1px solid var(--line); }
+    .experience { display:grid; grid-template-columns:190px 1fr; gap:27px; padding:27px 0; border-bottom:1px solid var(--line); }
+    .experience-date { color:#a34b36; font:10px var(--mono); text-transform:uppercase; letter-spacing:.08em; padding-top:4px; }
+    .experience h3 { margin:0; font-size:19px; letter-spacing:-.04em; }
+    .experience-place { color:var(--muted); font-size:11px; margin-top:3px; }
+    .experience ul { margin:14px 0 0; padding-left:17px; color:#526465; font-size:12px; }
+    .experience li { margin:6px 0; padding-left:3px; }
+    .phish-panel { display:grid; grid-template-columns:1fr 1.05fr; gap:30px; padding:30px; background:var(--ink); color:var(--paper); }
+    .phish-panel h3 { font-size:24px; line-height:1.12; letter-spacing:-.05em; margin:8px 0 13px; }
+    .phish-panel p { color:#b4c4be; font-size:12px; margin:0; }
+    .phish-figure { border-left:1px solid rgba(255,255,255,.17); padding-left:28px; }
+    .phish-total { display:flex; align-items:baseline; gap:11px; margin-bottom:14px; }
+    .phish-total strong { color:var(--lime); font:700 42px var(--mono); letter-spacing:-.08em; }
+    .phish-total span { color:#a9bbb5; font:10px var(--mono); text-transform:uppercase; }
+    .bar { height:12px; background:#3b4e4b; display:flex; overflow:hidden; margin:13px 0 20px; }
+    .bar .clicked { width:78.5714%; background:var(--orange); }
+    .bar .not-clicked { flex:1; background:var(--lime); }
+    .breakdown { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .breakdown-card { border-top:1px solid rgba(255,255,255,.2); padding-top:11px; }
+    .breakdown-card strong { display:block; color:var(--lime); font:700 20px var(--mono); }
+    .breakdown-card span { color:#a9bbb5; font:9px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    .phish-foot { margin-top:17px !important; font-size:10px !important; color:#8ea49d !important; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .project { min-height:245px; background:var(--white); border:1px solid var(--line); padding:22px; position:relative; overflow:hidden; }
+    .project:after { content:""; position:absolute; width:80px; height:80px; border:1px solid var(--line); border-radius:50%; right:-30px; bottom:-35px; box-shadow:0 0 0 13px rgba(16,39,42,.025),0 0 0 26px rgba(16,39,42,.02); }
+    .project-id { color:var(--orange); font:10px var(--mono); letter-spacing:.1em; }
+    .project h3 { margin:22px 0 9px; font-size:17px; letter-spacing:-.04em; line-height:1.22; }
+    .project p { color:var(--muted); font-size:11px; line-height:1.8; margin:0; }
+    .project-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:17px; }
+    .project-tags span { background:var(--paper-2); padding:5px 7px; color:#536365; font:8px var(--mono); }
+    .cert-layout { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .cert { display:flex; gap:14px; align-items:center; background:var(--white); border:1px solid var(--line); padding:16px; min-height:85px; }
+    .cert-icon { width:41px; height:41px; flex:0 0 41px; display:grid; place-items:center; background:var(--ink); color:var(--lime); font:700 10px var(--mono); }
+    .cert strong { display:block; font-size:12px; line-height:1.4; }
+    .cert small { display:block; color:var(--muted); font-size:10px; margin-top:4px; }
+    .edu-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .edu { background:var(--paper-2); border:1px solid var(--line); padding:19px; }
+    .edu strong { display:block; font-size:13px; }
+    .edu span { color:var(--muted); display:block; font-size:11px; margin-top:4px; }
+    .contact-section { background:var(--orange); color:var(--ink); padding:72px 0; }
+    .contact-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:end; }
+    .contact-section .section-index { color:#603a30; }
+    .contact-section h2 { max-width:680px; }
+    .contact-section p { color:#593f37; font-size:12px; max-width:530px; }
+    .contact-links { display:grid; gap:10px; border-top:1px solid rgba(16,39,42,.35); padding-top:16px; }
+    .contact-links a { font-size:12px; font-weight:750; border-bottom:1px solid rgba(16,39,42,.2); padding-bottom:9px; }
+    .contact-links a:hover { color:#fffdf7; }
+    footer { background:var(--ink); color:#9bada7; padding:23px 0; font:9px var(--mono); letter-spacing:.05em; }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .footer-inner strong { color:var(--paper); }
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; gap:40px; padding:68px 0; }
+      .signal-board { max-width:650px; }
+      .section-head { grid-template-columns:1fr; gap:14px; }
+      .two-col { grid-template-columns:1fr; gap:20px; }
+      .overview-grid { grid-template-columns:repeat(3,1fr); }
+      .project-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:640px) {
+      .wrap { width:min(var(--max),calc(100% - 34px)); }
+      .nav { min-height:66px; }
+      .nav-links { display:none; }
+      .nav-action { padding:9px 11px; font-size:10px; }
+      .hero-inner { padding:54px 0 50px; }
+      h1 { font-size:clamp(45px,13vw,64px); }
+      .hero-copy { font-size:13px; }
+      .signal-board { min-height:340px; padding:16px; }
+      .signal-art { height:175px; }
+      .ticker-inner { justify-content:flex-start; overflow:hidden; font-size:9px; }
+      .section { padding:59px 0; }
+      .overview-grid { grid-template-columns:1fr 1fr; }
+      .overview-card:last-child { grid-column:span 2; }
+      .capability-grid,.project-grid,.cert-layout,.edu-grid { grid-template-columns:1fr; }
+      .experience { grid-template-columns:1fr; gap:6px; }
+      .phish-panel { grid-template-columns:1fr; padding:23px; }
+      .phish-figure { border-left:0; border-top:1px solid rgba(255,255,255,.17); padding:20px 0 0; }
+      .contact-grid { grid-template-columns:1fr; gap:18px; }
+      .footer-inner { flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*:before,*:after{transition:none!important} }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-mark">TM</span><span>THEMBANI MWELA<small>IT / INFRASTRUCTURE / SECURITY</small></span></a>
+      <div class="nav-links"><a href="#profile">Profile</a><a href="#capabilities">Capabilities</a><a href="#experience">Experience</a><a href="#fieldwork">Fieldwork</a><a href="#credentials">Credentials</a></div>
+      <a class="nav-action" href="#contact">LET’S CONNECT ↗</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="kicker">Johannesburg, South Africa · Available for opportunities</div>
+          <h1>Keeping the digital workplace <em>working.</em></h1>
+          <p class="hero-copy">I’m Thembani Mwela, an IT Support and Cybersecurity professional working across campus IT operations, Microsoft environments, endpoint support and network troubleshooting. I bring a hands-on support mindset, a growing security practice and a strong interest in reliable infrastructure.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#experience">EXPLORE MY EXPERIENCE <span>↘</span></a>
+            <a class="btn btn-ghost" href="Thembani_Mwela_CV.pdf" target="_blank" rel="noopener">OPEN MY CV <span>↗</span></a>
+          </div>
+          <div class="hero-meta"><span>Campus IT operations</span><span>Microsoft administration</span><span>Security-minded support</span></div>
+        </div>
+        <aside class="signal-board" aria-label="Custom infrastructure and security focus diagram">
+          <div class="board-top"><span>FIELD SYSTEM / 001</span><span>BEDFORDVIEW CAMPUS</span></div>
+          <svg class="signal-art" viewBox="0 0 520 220" role="img" aria-label="Network map connecting end users, campus infrastructure, Microsoft systems and security monitoring">
+            <defs>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#92c5c1" opacity=".35"/></pattern>
+              <linearGradient id="trace" x1="0" x2="1"><stop offset="0" stop-color="#f06e4f"/><stop offset="1" stop-color="#d7f36b"/></linearGradient>
+            </defs>
+            <rect width="520" height="220" fill="url(#dots)" opacity=".55"/>
+            <g fill="none" stroke="#72928a" stroke-width="1" opacity=".65">
+              <path d="M85 111 H185 V52 H300 V111 H410"/><path d="M185 111 V174 H300 V151 H410"/>
+              <path d="M300 52 V27 H410"/><path d="M300 174 V198 H410"/>
+            </g>
+            <g fill="none" stroke="url(#trace)" stroke-width="2.5"><path d="M85 111 H185 V52 H300 V111 H410"/><path d="M185 111 V174 H300 V151 H410"/></g>
+            <g fill="#10272a" stroke="#d7f36b" stroke-width="2">
+              <rect x="17" y="85" width="68" height="52" rx="3"/><rect x="300" y="30" width="105" height="44" rx="3"/><rect x="410" y="87" width="96" height="48" rx="3"/><rect x="300" y="151" width="105" height="44" rx="3"/>
+            </g>
+            <g fill="#d7f36b" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">
+              <text x="51" y="106">USERS</text><text x="51" y="120" fill="#9db2ac" font-size="8">STAFF / STUDENTS</text>
+              <text x="352" y="49">MICROSOFT</text><text x="352" y="62" fill="#9db2ac" font-size="8">365 / INTUNE</text>
+              <text x="458" y="106">CAMPUS IT</text><text x="458" y="119" fill="#9db2ac" font-size="8">ENDPOINTS</text>
+              <text x="352" y="169">SECURITY</text><text x="352" y="182" fill="#9db2ac" font-size="8">AWARENESS / LABS</text>
+            </g>
+            <g fill="#f06e4f"><circle cx="185" cy="111" r="5"/><circle cx="300" cy="111" r="5"/><circle cx="300" cy="52" r="4"/><circle cx="300" cy="174" r="4"/></g>
+            <g fill="#a9bbb5" font-family="monospace" font-size="8"><text x="96" y="98">ACCESS</text><text x="205" y="42">IDENTITY</text><text x="204" y="166">MONITOR</text></g>
+          </svg>
+          <div class="board-bottom"><div class="board-chip"><strong>163</strong><span>Campus student PCs</span></div><div class="board-chip"><strong>120+</strong><span>Configured workstations</span></div></div>
+          <div class="board-stamp">SUPPORT / SYSTEMS / SECURITY</div>
+        </aside>
+      </div>
+    </header>
+
+    <div class="ticker"><div class="wrap ticker-inner"><span>USER SUPPORT</span><span class="sep">✳</span><span>MICROSOFT 365</span><span class="sep">✳</span><span>NETWORK TROUBLESHOOTING</span><span class="sep">✳</span><span>ENDPOINT ADMINISTRATION</span><span class="sep">✳</span><span>CYBERSECURITY AWARENESS</span></div></div>
+
+    <section class="section" id="profile">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">01 / Profile</div><h2>Practical support.<br>Security in the detail.</h2></div><p class="section-lead">My work sits where people, systems and infrastructure meet: keeping users productive, maintaining reliable endpoints and access, and building better security habits.</p></div>
+        <div class="overview-grid">
+          <article class="overview-card"><span class="small">Campus environment</span><div><strong>163 student computers</strong><p>Supported within the Bedfordview campus environment.</p></div></article>
+          <article class="overview-card"><span class="small">Endpoint rollout</span><div><strong>120+ configured</strong><p>Student computers cloned and prepared for use.</p></div></article>
+          <article class="overview-card"><span class="small">Data quality</span><div><strong>25% fewer errors</strong><p>Reporting error reduction during my data support learnership.</p></div></article>
+        </div>
+        <div class="two-col" style="margin-top:32px">
+          <aside class="pull-quote"><div class="quote-mark">“</div><p>I like solving the issue in front of me — and understanding the systems and security behind it.</p></aside>
+          <div class="about-copy">
+            <p>In my Branch IT role at Boston City Campus Bedfordview, I coordinate day-to-day IT operations for the local support centre. My responsibilities include staff and student support, Windows endpoints, Microsoft 365 administration, Intune, identity and access controls, server support and campus network troubleshooting.</p>
+            <p>I hold a Diploma in Systems Development and CompTIA Security+, alongside Microsoft certifications in Azure Fundamentals, Security, Compliance and Identity, and AI Business Professional. I continue to develop my networking and defensive security capabilities through hands-on lab practice.</p>
+            <div class="tag-row"><span class="tag">IT support</span><span class="tag">Microsoft 365</span><span class="tag">Intune</span><span class="tag">Active Directory</span><span class="tag">Networking</span><span class="tag">Security+</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">02 / Capabilities</div><h2>Tools I use.<br>Problems I solve.</h2></div><p class="section-lead">Core technical areas drawn from my campus support responsibilities and personal security practice.</p></div>
+        <div class="capability-grid">
+          <article class="capability"><div class="capability-top"><span class="capability-no">CAPABILITY / 01</span><span class="capability-glyph">IT</span></div><h3>IT operations & endpoint support</h3><p>End-user support, incident triage, Windows deployment, workstation readiness, hardware and software diagnostics, technical documentation and escalation.</p></article>
+          <article class="capability"><div class="capability-top"><span class="capability-no">CAPABILITY / 02</span><span class="capability-glyph">MS</span></div><h3>Microsoft & identity administration</h3><p>Microsoft 365 administration, Intune, Active Directory, Group Policy, user access management, RBAC, MFA and least-privilege principles.</p></article>
+          <article class="capability"><div class="capability-top"><span class="capability-no">CAPABILITY / 03</span><span class="capability-glyph">NW</span></div><h3>Networking & infrastructure</h3><p>TCP/IP, IPv4, DNS, DHCP, Ethernet, switching, network segmentation, connectivity troubleshooting, server and failover support.</p></article>
+          <article class="capability"><div class="capability-top"><span class="capability-no">CAPABILITY / 04</span><span class="capability-glyph">SEC</span></div><h3>Cybersecurity & analysis</h3><p>Endpoint security, security awareness, simulated phishing campaigns, Wireshark traffic analysis, Nmap scanning, log analysis, alert triage and incident escalation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">03 / Experience</div><h2>Selected work<br>& responsibilities.</h2></div><p class="section-lead">A concise view of the experience most relevant to IT support, infrastructure and security-focused roles.</p></div>
+        <div class="experience-list">
+          <article class="experience"><div class="experience-date">March 2026 — Present</div><div><h3>Branch IT · IT Support & Campus Systems</h3><div class="experience-place">Boston City Campus — Bedfordview Support Centre · Johannesburg</div><ul>
+            <li>Coordinate day-to-day IT operations at the Bedfordview campus, supporting staff and students across an environment comprising 163 student computers.</li>
+            <li>Cloned and configured more than 120 student computers, standardising Windows builds, required applications and BIOS updates.</li>
+            <li>Administer branch staff accounts and services through Microsoft 365; resolve user access, permissions, password and application issues.</li>
+            <li>Support Intune-managed endpoints and Windows/server environments; apply identity and access controls through Active Directory, Group Policy and RBAC.</li>
+            <li>Support student and staff server environments, including backup/failover processes and service availability; troubleshoot campus Ethernet, switching and network-segmentation issues.</li>
+            <li>Diagnose staff and student incidents across devices, accounts and campus platforms, resolving issues or escalating complex faults with supporting technical details.</li>
+          </ul></div></article>
+          <article class="experience"><div class="experience-date">2024 — 2025</div><div><h3>Data Support Learnership</h3><div class="experience-place">BGR Oxford</div><ul><li>Maintained operational databases and validated financial and inventory records, reducing reporting errors by 25% through structured data checks.</li><li>Produced weekly reports for management decision-making while handling sensitive business information.</li></ul></div></article>
+          <article class="experience"><div class="experience-date">2021 — 2024</div><div><h3>Freelance Web & Technical Support</h3><div class="experience-place">Independent</div><ul><li>Built and maintained client websites using HTML, CSS, JavaScript and Firebase; tested REST APIs with Postman, managed code in Git/GitHub and resolved hosting/configuration issues, including basic AWS EC2/S3 deployments.</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fieldwork">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">04 / Fieldwork</div><h2>Security awareness,<br>measured honestly.</h2></div><p class="section-lead">A simulated phishing-awareness initiative conducted at Boston City Campus Bedfordview. These figures relate to the local campus audience, not the wider organisation.</p></div>
+        <div class="phish-panel">
+          <div><div class="section-index">CAMPUS EXERCISE / 06 CAMPAIGNS</div><h3>Testing the human layer of security.</h3><p>Across six simulated campaigns, 28 Bedfordview campus recipients were targeted. 22 clicked the simulated link, showing the value of continued awareness briefings and practical guidance.</p><p class="phish-foot">Simulation figures describe click behaviour during the exercises; they are not a measure of actual compromise.</p></div>
+          <div class="phish-figure"><div class="phish-total"><strong>78.6%</strong><span>Overall click rate<br>22 of 28 recipients</span></div><div class="bar" aria-label="22 of 28 recipients clicked and 6 did not click"><div class="clicked"></div><div class="not-clicked"></div></div><div class="breakdown"><div class="breakdown-card"><strong>8 / 8 · 100%</strong><span>Staff clicked</span></div><div class="breakdown-card"><strong>14 / 20 · 70%</strong><span>Students clicked</span></div></div></div>
+        </div>
+        <div class="section-head" style="margin-top:55px;margin-bottom:24px"><div><div class="section-index">LAB NOTES / 03</div><h2>Hands-on technical practice.</h2></div><p class="section-lead">Practical learning used to reinforce network visibility, Windows administration and defensive security fundamentals.</p></div>
+        <div class="project-grid">
+          <article class="project"><div class="project-id">LAB / 01 — SECURITY</div><h3>Personal SOC & security home lab</h3><p>Built Windows and Linux virtual machines in VirtualBox, configured Active Directory and practised log analysis, alert triage and incident-escalation workflows.</p><div class="project-tags"><span>VirtualBox</span><span>Windows</span><span>Linux</span><span>TryHackMe</span></div></article>
+          <article class="project"><div class="project-id">LAB / 02 — NETWORK</div><h3>Network traffic & service analysis</h3><p>Captured and analysed network traffic with Wireshark, used Nmap to scan lab networks, and interpreted exposed services and network behaviour.</p><div class="project-tags"><span>Wireshark</span><span>Nmap</span><span>TCP/IP</span></div></article>
+          <article class="project"><div class="project-id">PRACTICE / 03 — ENDPOINTS</div><h3>Hardware & endpoint maintenance</h3><p>Diagnosed desktop faults involving memory, storage and power components; installed Windows and applications, performed malware checks and basic system optimisation.</p><div class="project-tags"><span>Windows</span><span>Hardware</span><span>Endpoint support</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-index">05 / Credentials</div><h2>Learning with<br>recognised foundations.</h2></div><p class="section-lead">Completed certifications and formal education supporting my work across IT operations, cloud and information security.</p></div>
+        <div class="cert-layout">
+          <div class="cert"><span class="cert-icon">SEC+</span><div><strong>CompTIA Security+ (SY0-701)</strong><small>Issued 13 February 2026 · Valid through February 2029</small></div></div>
+          <div class="cert"><span class="cert-icon">AZ</span><div><strong>Microsoft Certified: Azure Fundamentals (AZ-900)</strong><small>Earned 25 September 2026</small></div></div>
+          <div class="cert"><span class="cert-icon">SC</span><div><strong>Microsoft Certified: Security, Compliance & Identity Fundamentals (SC-900)</strong><small>Earned 30 October 2026</small></div></div>
+          <div class="cert"><span class="cert-icon">AI</span><div><strong>Microsoft Certified: AI Business Professional (AB-730)</strong><small>Earned 20 November 2026</small></div></div>
+          <div class="cert"><span class="cert-icon">CCNA</span><div><strong>Cisco CCNA</strong><small>In progress</small></div></div>
+        </div>
+        <div class="edu-grid" style="margin-top:14px">
+          <div class="edu"><strong>Diploma in Systems Development</strong><span>Boston City Campus</span></div>
+          <div class="edu"><strong>Matric</strong><span>Highlands North Boys</span></div>
+          <div class="edu"><strong>Academic recognition — High Achiever</strong><span>Boston City Campus · 2022</span></div>
+          <div class="edu"><strong>Languages & mobility</strong><span>isiZulu (native), English (fluent), Setswana (proficient) · Valid South African driver’s licence</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-grid">
+        <div><div class="section-index">06 / Contact</div><h2>Let’s make technology work better.</h2><p>Based in Johannesburg, South Africa. Open to relevant IT Support, Infrastructure Support, Network Support and junior Cybersecurity opportunities.</p><a class="btn btn-primary" href="Thembani_Mwela_CV.pdf" target="_blank" rel="noopener">VIEW / DOWNLOAD CV ↗</a></div>
+        <div class="contact-links"><a href="mailto:thembanimwelamwela@gmail.com">thembanimwelamwela@gmail.com ↗</a><a href="tel:+27733872612">+27 73 387 2612 ↗</a><a href="https://www.linkedin.com/in/thembanimwela/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> <strong>Thembani Mwela</strong> · IT / Infrastructure / Security</span><span>Designed as a professional portfolio · Johannesburg, South Africa</span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
